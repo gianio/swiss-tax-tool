@@ -263,16 +263,16 @@ def make_barcodes(xml, file_name, creation_ts):
     let page = null;
     const newPage = (pageNum) => {
       page = pdf.addPage([PAGE_W, PAGE_H]);
-      page.drawText(`${opts.institution || "Musterbank AG"} - eCH-0196 E-Steuerauszug`, { x: ML, y: PAGE_H - MT + 20, size: 12, font: fontB });
+      page.drawText(`E-Steuerauszug ${opts.taxYear || ""} (eCH-0196)`, { x: ML, y: PAGE_H - MT + 20, size: 12, font: fontB });
       page.drawText(
-        `Steuerjahr ${opts.taxYear || ""} - Barcode (macro PDF417) - nicht bank-signiert - Seite ${pageNum + 1} / ${pageCount}`,
+        `Barcode (macro PDF417) - nicht bank-signiert - Seite ${pageNum + 1} / ${pageCount}`,
         { x: ML, y: PAGE_H - MT + 6, size: 8, font, color: rgb(0.3, 0.3, 0.3) }
       );
       drawPageIdentifierBarcode(page, font, {
         orgNr, pageNumber: pageNum + 1, isBarcodePage: true, pageHeightPt: PAGE_H,
       });
       page.drawText(
-        "Selbst erstellt mit Taxli (taxli.ch) - kein Dokument der Bank, nicht bank-signiert. Ohne Gewähr, keine Steuerberatung. Bitte vor dem Einreichen prüfen.",
+        "Selbst erstellt mit Taxli (taxli.ch) - kein Dokument der Bank, nicht bank-signiert. Ohne Gewähr, keine Steuerberatung. Vor dem Einreichen selbst prüfen.",
         { x: ML, y: 7 * MM, size: 7, font, color: rgb(0.35, 0.35, 0.35) }
       );
     };

@@ -376,3 +376,16 @@ footer.app a { color: var(--md-on-surface-variant); }
 .perf-neg { color: var(--md-error, #ba1a1a); }
 @media (max-width: 760px) { .howto-steps { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 460px) { .howto-steps { grid-template-columns: 1fr; } .step-meta { display: inline-block; margin: 4px 0 0; } }
+
+/* ---- self-check confirmation + price ---------------------------------------- */
+.ack { margin-top: 14px; border: 2px solid var(--md-primary); border-radius: var(--shape-md); padding: 14px 16px; }
+.ack-t { font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.ack p { margin: 6px 0; font-size: 14px; }
+.pay-price { margin: 4px 0 8px; } .pay-price strong { font-size: 22px; } .pay-price span { color: var(--md-on-surface-variant); font-size: 13px; }
+@media (max-width: 760px) {
+  .grid2 > *, .grid3 > *, .kpis > * { min-width: 0; overflow-wrap: anywhere; hyphens: auto; } select { max-width: 100%; min-width: 0; }
+  .sp-totals, .sp-totals tbody { display: block; } .sp-totals thead { display: none; }
+  .sp-totals tr { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .sp-totals td { display: block; border: 0; padding: 4px 0; }
+  .sp-totals td::before { display: block; font-size: 12px; font-weight: 400; color: var(--md-on-surface-variant); content: attr(data-l); }
+}

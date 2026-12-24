@@ -6,7 +6,7 @@ name: Deploy web app to GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["web/**", "sample_data/**", "scripts/update_fx_rates.py", ".github/workflows/pages.yml"]
+    paths: ["web/**", "sample_data/**", "scripts/*.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
   # Monthly redeploy so new SNB rates (e.g. the 31.12. rate in January) land automatically.
   schedule:
@@ -54,6 +54,16 @@ jobs:
           # New cache version per deploy so installed apps pick up updates.
           sed -i "s/__BUILD__/${GITHUB_SHA::12}/" _site/sw.js
           du -sh _site
+
+      - name: Apply deploy settings (paywall, operator, domain)
+        env:
+          PAYMENT_API_URL: ${{ vars.PAYMENT_API_URL }}
+          OPERATOR_NAME: ${{ vars.OPERATOR_NAME }}
+          OPERATOR_ADDRESS: ${{ vars.OPERATOR_ADDRESS }}
+          OPERATOR_EMAIL: ${{ vars.OPERATOR_EMAIL }}
+          OPERATOR_UID: ${{ vars.OPERATOR_UID }}
+          SITE_DOMAIN: ${{ vars.SITE_DOMAIN }}
+        run: python3 scripts/configure_site.py _site
 
       - uses: actions/configure-pages@v5
 

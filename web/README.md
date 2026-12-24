@@ -88,14 +88,15 @@ price and are flagged.
   own origin, so data cannot be sent elsewhere even by accident.
 - **Legal drafts**: `agb.html`, `datenschutz.html`, `impressum.html` — fill in
   the `[placeholders]` and have them reviewed before going public.
-- **Paywall**: `paywall.js` + `paid.html`, configured in `config.js`.
-  Currently **soft** (`soft: true`): the payment dialog appears only for the
-  barcode PDF and can be skipped with *Kostenlos weiter* (test phase); set
-  `enabled: true` for the real gate. TWINT and credit card via a hosted checkout in a
-  separate window (statement stays in memory), verified by a small server
-  endpoint. Preview the dialog with `index.html?paywall=demo`. Being fully
-  client‑side, the gate can be bypassed by technical users — accepted on
-  purpose for the no‑upload design.
+- **Paywall**: CHF 10.00 per statement, TWINT or card via Stripe Checkout.
+  `paywall.js` talks to `payment/worker.js` (Cloudflare Worker), which fixes the
+  price and asks Stripe whether a session is paid. **Hard** as soon as the
+  repository variable `PAYMENT_API_URL` is set, until then a skippable test
+  dialog. Setup: `docs/ZAHLUNG-UND-DOMAIN.md`. Being fully client-side, the
+  gate can be bypassed by technical users, accepted for the no-upload design.
+- **Self-check**: every download needs the confirmation that the user checks
+  the figures and is responsible for the tax return.
+- **PDF**: carries no bank name; bank and tax year are in the file name.
 - **Preview**: step 4 renders part of the statement; while locked, rows after
   the first three are masked (not just blurred) until payment.
 
