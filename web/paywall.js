@@ -177,7 +177,7 @@
       if (hard) {
         document.addEventListener("visibilitychange", check);
         if (typeof BroadcastChannel !== "undefined") {
-          channel = new BroadcastChannel("taxli-payment");
+          channel = new BroadcastChannel("taxtli-payment");
           channel.onmessage = (e) => {
             if (e.data === "success") check();
             else if (!done) status.textContent = "Zahlung abgebrochen. Sie können es erneut versuchen.";

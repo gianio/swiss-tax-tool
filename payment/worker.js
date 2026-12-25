@@ -1,5 +1,5 @@
 /*
- * Taxli payment endpoint (Cloudflare Worker, single file, no dependencies).
+ * Taxtli payment endpoint (Cloudflare Worker, single file, no dependencies).
  *
  *   POST /checkout {ref, method, returnUrl} -> {url, id}   creates a Stripe Checkout session
  *   GET  /verify?id=cs_...&ref=...          -> {paid, ...} asks Stripe whether it is paid
@@ -16,7 +16,7 @@
  *                              https://www.example.ch,https://example.ch
  *   PRICE_RAPPEN       text    optional, default 1000 (= CHF 10.00)
  */
-const PRODUCT = "taxli-steuerauszug";
+const PRODUCT = "taxtli-steuerauszug";
 const DEFAULT_SITES = "https://gianio.github.io/swiss-tax-tool";
 const REF = /^[0-9a-f]{24}$/;
 const SESSION = /^cs_(test|live)_[A-Za-z0-9]{10,200}$/;
@@ -58,7 +58,7 @@ async function checkout(req, env) {
     "line_items[0][quantity]": "1",
     "line_items[0][price_data][currency]": "chf",
     "line_items[0][price_data][unit_amount]": String(price(env)),
-    "line_items[0][price_data][product_data][name]": "Taxli – Download Steuerauszug (XML und PDF mit Barcode)",
+    "line_items[0][price_data][product_data][name]": "Taxtli – Download Steuerauszug (XML und PDF mit Barcode)",
     client_reference_id: b.ref,
     "metadata[product]": PRODUCT,
     "payment_intent_data[metadata][ref]": b.ref,

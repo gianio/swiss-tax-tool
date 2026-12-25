@@ -3,8 +3,8 @@
  */
 window.APP_CONFIG = {
   // Shown in the header, legal pages link to it.
-  productName: "Taxli",
-  domain: "taxli.ch",
+  productName: "Taxtli",
+  domain: "taxtli.ch",
 
   // ---- Paywall ------------------------------------------------------------
   // CHF 10.00 per statement, TWINT or credit card via Stripe.
