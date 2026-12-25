@@ -32,7 +32,7 @@ def main(site: Path, env) -> list:
         if not re.fullmatch(r"[a-z0-9-]+(\.[a-z0-9-]+)+", domain):
             sys.exit("SITE_DOMAIN is not a domain")
         for p in [*site.glob("*.html"), site / "barcode.js", site / "config.js", site / "manifest.webmanifest"]:
-            p.write_text(p.read_text("utf-8").replace("taxli.ch", domain), "utf-8")
+            p.write_text(p.read_text("utf-8").replace("taxtli.ch", domain), "utf-8")
 
     name, address, email, uid = (html.escape(get("OPERATOR_" + k)) for k in ("NAME", "ADDRESS", "EMAIL", "UID"))
     complete = all((name, address, email))

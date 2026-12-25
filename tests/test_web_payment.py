@@ -60,7 +60,7 @@ def test_checkout_rejects_bad_input_without_calling_stripe():
 
 @pytest.mark.skipif(node is None, reason="Node.js not available")
 def test_verify_only_accepts_own_paid_unrefunded_sessions():
-    paid = run("""const ok={client_reference_id:ref,metadata:{product:'taxli-steuerauszug'},payment_status:'paid',currency:'chf',amount_total:1000,created:5,status:'complete',payment_intent:{latest_charge:{refunded:false}}};
+    paid = run("""const ok={client_reference_id:ref,metadata:{product:'taxtli-steuerauszug'},payment_status:'paid',currency:'chf',amount_total:1000,created:5,status:'complete',payment_intent:{latest_charge:{refunded:false}}};
       const out=[];
       for (const s of [ok,{...ok,payment_status:'unpaid'},{...ok,client_reference_id:'b'.repeat(24)},{...ok,metadata:{}},{...ok,payment_intent:{latest_charge:{refunded:true}}},{fail:404}]) {
         session=s; out.push((await go('GET',`/verify?id=${id}&ref=${ref}`))[1].paid);}
@@ -95,7 +95,7 @@ def test_configure_all(site):
     for f in ("agb", "datenschutz", "impressum", "haftungsausschluss"):
         s = (site / f"{f}.html").read_text()
         body = s[s.index("<body"):]
-        assert "[" not in body and "Entwurf" not in body and "taxli.ch" not in body, f
+        assert "[" not in body and "Entwurf" not in body and "taxtli.ch" not in body, f
     assert "Muster &amp; Co" in (site / "impressum.html").read_text()
     assert "Gerichtsstand ist Zürich." in (site / "agb.html").read_text()
     assert "(example.ch)" in (site / "barcode.js").read_text()

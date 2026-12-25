@@ -4,7 +4,7 @@ Reihenfolge: Domain, Stripe, Zahlungs-Server, Einschalten. Menünamen können le
 
 ## 1. Domain (Infomaniak → GitHub Pages)
 
-1. **GitHub:** Repository → Settings → Pages → *Custom domain*: `www.DEINE-DOMAIN.ch` eintragen, Save.
+1. **GitHub:** Repository → Settings → Pages → *Custom domain*: `www.taxtli.ch` eintragen, Save.
 2. **Infomaniak:** Manager → Domains → deine Domain → **DNS-Zone**. Vorhandene A-, AAAA- und CNAME-Einträge für die Hauptdomain (`@` bzw. leer) und für `www` entfernen. MX- und TXT-Einträge (E-Mail) stehen lassen. Dann eintragen:
 
    | Typ | Quelle/Name | Ziel |
@@ -30,11 +30,11 @@ Der Schlüssel gehört nur in Schritt 3, nie ins Repository, in GitHub-Variablen
 
 ## 3. Zahlungs-Server (Cloudflare Worker, Gratis-Tarif)
 
-1. dash.cloudflare.com → Workers → *Create Worker*, Name z. B. `taxli-pay`, Deploy.
+1. dash.cloudflare.com → Workers → *Create Worker*, Name z. B. `taxtli-pay`, Deploy.
 2. *Edit code*: alles durch den Inhalt von `payment/worker.js` ersetzen, Deploy.
 3. Settings → Variables and Secrets:
    - `STRIPE_SECRET_KEY` als **Secret**
-   - `ALLOWED_SITES` als Text: `https://www.DEINE-DOMAIN.ch,https://DEINE-DOMAIN.ch,https://gianio.github.io/swiss-tax-tool`
+   - `ALLOWED_SITES` als Text: `https://www.taxtli.ch,https://taxtli.ch,https://gianio.github.io/swiss-tax-tool`
 4. `https://…workers.dev/health` öffnen: es muss `"ok":true` und `"mode":"test"` stehen.
 
 ## 4. Einschalten
@@ -43,12 +43,12 @@ GitHub → Settings → Secrets and variables → Actions → **Variables**:
 
 | Variable | Beispiel |
 |---|---|
-| `PAYMENT_API_URL` | `https://taxli-pay.DEINNAME.workers.dev` (ohne Pfad) |
+| `PAYMENT_API_URL` | `https://taxtli-pay.DEINNAME.workers.dev` (ohne Pfad) |
 | `OPERATOR_NAME` | Vorname Name |
 | `OPERATOR_ADDRESS` | `Musterstrasse 1, 8000 Zürich` |
-| `OPERATOR_EMAIL` | `support@DEINE-DOMAIN.ch` |
+| `OPERATOR_EMAIL` | `support@taxtli.ch` |
 | `OPERATOR_UID` | nur falls vorhanden |
-| `SITE_DOMAIN` | `DEINE-DOMAIN.ch` |
+| `SITE_DOMAIN` | nicht nötig, `taxtli.ch` ist schon eingetragen |
 
 Danach Actions → *Deploy web app to GitHub Pages* → **Run workflow**. Mit gesetzter `PAYMENT_API_URL` ist die Bezahlschranke scharf. Die Betreiberangaben erscheinen in Impressum, AGB und Datenschutz; der Entwurfs-Hinweis verschwindet.
 
