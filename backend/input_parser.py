@@ -43,7 +43,7 @@ def parse_input(data: bytes, filename: Optional[str] = None) -> ParsedInput:
 
 
 def split_name(full: str) -> tuple[str, str]:
-    """Split 'Gian-Andri Morf' into (first, last); best-effort."""
+    """Split 'Anna-Lena Muster' into (first, last); best-effort."""
     parts = (full or "").split()
     if not parts:
         return "", ""

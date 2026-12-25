@@ -17,20 +17,21 @@
     <div class="banner warn draft"><span class="ico mi mi-edit"></span><div><strong>Entwurf:</strong> Platzhalter in [eckigen Klammern] ersetzen und vor der Veröffentlichung rechtlich prüfen lassen. Diesen Hinweis danach entfernen.</div></div>
 
     <h2>1. Verantwortliche Stelle</h2>
-    <p>[Name / Firma des Betreibers], [Strasse Nr., PLZ Ort, Schweiz], E‑Mail: [kontakt@example.ch] („wir“). Diese Erklärung richtet sich nach dem Schweizer Datenschutzgesetz (DSG) und – soweit anwendbar – nach der EU‑Datenschutz‑Grundverordnung (DSGVO).</p>
+    <p>[Name / Firma], [Strasse Nr., PLZ Ort], Schweiz, E‑Mail: [E‑Mail] („wir“). Diese Erklärung richtet sich nach dem Schweizer Datenschutzgesetz (DSG) und – soweit anwendbar – nach der EU‑Datenschutz‑Grundverordnung (DSGVO).</p>
 
     <h2>2. Grundsatz: Ihre Steuerdaten bleiben auf Ihrem Gerät</h2>
     <p>Taxli (taxli.ch) ist eine Web‑Anwendung, die <strong>vollständig in Ihrem Browser</strong> läuft. Kontoauszüge, CSV‑ und PDF‑Dateien, Ihre Angaben (Name, Kundennummer, Kanton usw.) sowie der erzeugte Steuerauszug werden <strong>ausschliesslich lokal auf Ihrem Gerät</strong> verarbeitet. Sie werden weder an uns noch an Dritte übermittelt, und wir speichern sie nicht.</p>
-    <p>Dies ist technisch abgesichert: Eine Content‑Security‑Policy weist Ihren Browser an, der Anwendung keine Verbindungen zu fremden Servern zu erlauben. Sobald Sie den Browser‑Tab schliessen, sind die Daten aus dem Arbeitsspeicher gelöscht.</p>
+    <p>Dies ist technisch abgesichert: Eine Content‑Security‑Policy weist Ihren Browser an, der Anwendung nur Verbindungen zu unserer eigenen Website und – für den kostenpflichtigen Download – zu unserem Zahlungs‑Server zu erlauben. Dieser erhält nur eine Zufallsreferenz (Ziffer 6). Sobald Sie den Browser‑Tab schliessen, sind die Steuerdaten aus dem Arbeitsspeicher gelöscht.</p>
 
     <h2>3. Aufruf der Website (Hosting auf GitHub Pages)</h2>
-    <p>Die Website wird über <strong>GitHub Pages</strong> ausgeliefert, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Laden der Seite übermittelt Ihr Browser – wie bei jeder Website – technisch notwendige Angaben an GitHub, insbesondere Ihre IP‑Adresse, Datum und Uhrzeit sowie die angeforderte Datei. GitHub kann diese Daten nach eigenen Angaben zu Sicherheitszwecken protokollieren; wir haben auf diese Protokolle keinen Zugriff. Dabei können Daten in die USA übermittelt werden. Massgebend ist die Datenschutzerklärung von GitHub (docs.github.com, „GitHub General Privacy Statement“). [Rechtsgrundlage / Garantien für die Übermittlung in die USA, z. B. Swiss‑U.S. Data Privacy Framework, durch Rechtsberatung bestätigen lassen.]</p>
+    <p>Die Website wird über <strong>GitHub Pages</strong> ausgeliefert, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Laden der Seite übermittelt Ihr Browser – wie bei jeder Website – technisch notwendige Angaben an GitHub, insbesondere Ihre IP‑Adresse, Datum und Uhrzeit sowie die angeforderte Datei. GitHub kann diese Daten nach eigenen Angaben zu Sicherheitszwecken protokollieren; wir haben auf diese Protokolle keinen Zugriff. Dabei können Daten in die USA übermittelt werden. Massgebend ist die Datenschutzerklärung von GitHub (docs.github.com, „GitHub General Privacy Statement“). Die Übermittlung in die USA stützt sich auf das Swiss‑U.S. Data Privacy Framework, soweit der Empfänger zertifiziert ist, und sonst auf dessen vertragliche Datenschutzgarantien.</p>
     <p>Ihre Kontoauszüge und Angaben werden dabei <strong>nicht</strong> übertragen – sie verlassen Ihr Gerät zu keinem Zeitpunkt.</p>
 
     <h2>4. Speicherung im Browser (localStorage)</h2>
     <p>Wir setzen <strong>keine Cookies</strong> und speichern Ihre Finanz‑ und Personendaten nicht – weder auf unseren Servern noch in Ihrem Browser. Im lokalen Speicher Ihres Browsers werden nur folgende Einträge abgelegt, die Ihr Gerät nie verlassen:</p>
     <ul>
       <li>Ihre Zustimmung zu AGB und Datenschutzerklärung (damit der Hinweis nicht bei jedem Besuch erscheint);</li>
+      <li>beim Start einer Zahlung eine Quittung: Sitzungsnummer der Zahlung, Zufallsreferenz, Zeitpunkt und ein mit Zufallswert gebildeter Prüfwert (Hash) aus Steuerjahr, Quelle und Kontonummer. Damit können Sie 30 Tage lang erneut herunterladen;</li>
             <li>nur wenn Sie es ausdrücklich aktivieren: ein „Bankprofil“ – die Zuordnung von Spaltennamen, keine Transaktionen, Beträge oder Personendaten.</li>
     </ul>
     <p>Damit die Anwendung auch offline und als installierte App funktioniert, legt Ihr Browser zudem eine Kopie des <strong>Programmcodes</strong> der Anwendung (HTML, JavaScript, Bibliotheken) in seinem Cache ab („Service Worker“). Dieser Cache enthält ausschliesslich Programmdateien, niemals Ihre Dokumente oder Angaben.</p>
@@ -39,8 +40,10 @@
     <h2>5. Kein Tracking, keine Drittinhalte</h2>
     <p>Wir verwenden keine Analyse‑, Tracking‑ oder Werbedienste und binden keine Inhalte von Drittservern ein (z. B. Schriftarten, Skripte über CDN). Alle benötigten Programmbibliotheken werden vom selben Server geladen.</p>
 
-    <h2>6. Bezahlung (sofern aktiviert)</h2>
-    <p>Wird der Download kostenpflichtig angeboten, erfolgt die Zahlung per TWINT oder Kreditkarte über den Zahlungsdienstleister [Name, Sitz des Zahlungsdienstleisters]. Die Zahlung wird in einem separaten Fenster direkt beim Zahlungsdienstleister abgewickelt; dieser bearbeitet Ihre Zahlungsdaten (z. B. Kartendaten, TWINT‑Konto) in eigener Verantwortung gemäss seiner Datenschutzerklärung [Link]. Wir erhalten lediglich eine zufällige Referenznummer, den Betrag und die Bestätigung, ob die Zahlung erfolgreich war. <strong>Steuer‑ oder Kontodaten werden dabei nicht übermittelt.</strong> Buchhaltungsrelevante Zahlungsbelege bewahren wir während der gesetzlichen Frist von 10 Jahren auf.</p>
+    <h2>6. Bezahlung</h2>
+    <p>Der Download kostet einmalig CHF 10.00, sofern er nicht als kostenlos bezeichnet ist. Die Zahlung per TWINT oder Kreditkarte wickelt <strong>Stripe</strong> auf einer eigenen Seite ab (Stripe Payments Europe, Limited, Dublin, Irland, und verbundene Unternehmen, auch in den USA). Stripe bearbeitet Ihre Zahlungs‑, Kontakt‑ und Gerätedaten nach der eigenen Datenschutzerklärung (stripe.com/ch/privacy) und kann auf der Bezahlseite eigene Cookies setzen.</p>
+    <p>Um die Zahlung zu eröffnen und zu prüfen, ruft die Anwendung unseren Zahlungs‑Server auf. Er läuft bei Cloudflare, Inc. (USA). Übermittelt werden eine Zufallsreferenz, die Sitzungsnummer der Zahlung, die gewählte Zahlungsart und technisch bedingt Ihre IP‑Adresse. <strong>Steuer‑ oder Kontodaten werden nicht übermittelt.</strong> Der Zahlungs‑Server führt keine eigene Datenbank.</p>
+    <p>Wir sehen bei Stripe Betrag, Zeitpunkt, Status und die von Ihnen dort gemachten Angaben (z. B. Name, E‑Mail). Buchhaltungsrelevante Belege bewahren wir während der gesetzlichen Frist von 10 Jahren auf.</p>
 
     <h2>7. Kontaktaufnahme</h2>
     <p>Wenn Sie uns per E‑Mail kontaktieren, bearbeiten wir Ihre Angaben zur Beantwortung der Anfrage und löschen sie, sobald sie nicht mehr benötigt werden. Bitte senden Sie uns keine Kontoauszüge oder Steuerdokumente.</p>

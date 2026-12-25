@@ -1,15 +1,11 @@
-// Return page of the payment provider: hand the reference back to the app tab.
+// Return page after the Stripe checkout. It only wakes up the Taxli tab, which
+// verifies the payment itself; nothing shown or sent here unlocks anything.
 (function () {
   "use strict";
-  const q = new URLSearchParams(location.search);
-  const ref = q.get("ref") || "";
-  const status = (q.get("status") || "success").toLowerCase() === "success" ? "success" : "cancelled";
-  if (window.opener && ref) {
-    window.opener.postMessage({ type: "est-payment", ref, status }, location.origin);
-    document.getElementById("t").textContent = status === "success" ? "✓ Zahlung übermittelt" : "Zahlung abgebrochen";
-    setTimeout(() => window.close(), 1500);
-  } else {
-    document.getElementById("t").textContent = "Kein offenes Steuerauszug-Fenster gefunden";
-    document.getElementById("m").textContent = "Bitte kehren Sie zum ursprünglichen Fenster zurück.";
-  }
+  const ok = new URLSearchParams(location.search).get("status") === "success";
+  document.getElementById("t").textContent = ok ? "Zahlung abgeschlossen" : "Zahlung abgebrochen";
+  document.getElementById("m").textContent = ok
+    ? "Wechseln Sie zurück zum Taxli-Tab. Der Download startet dort automatisch. Dieses Fenster können Sie schliessen."
+    : "Es wurde nichts belastet. Wechseln Sie zurück zum Taxli-Tab, um es erneut zu versuchen.";
+  try { const c = new BroadcastChannel("taxli-payment"); c.postMessage(ok ? "success" : "cancelled"); c.close(); } catch (e) { /* tab polls anyway */ }
 })();

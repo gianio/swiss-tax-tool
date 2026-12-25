@@ -5,7 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- Privacy guarantee enforced by the browser: the page may only talk to its
        own origin. No uploads to third parties are technically possible.
-       When activating the paywall, add the verifyUrl origin to connect-src. -->
+       With the paywall active, the deploy adds the payment endpoint to connect-src
+       (scripts/configure_site.py); it receives a random reference, no tax data. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'self'">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#f8f9fc">
@@ -46,18 +47,18 @@
 
     <div class="banner warn" style="margin:0 0 16px">
       <span class="ico mi mi-info"></span>
-      <div><strong>Inoffizielles Hilfsmittel, keine Steuerberatung.</strong> Kein Angebot einer Bank, eines Softwareherstellers oder einer Steuerverwaltung. Angaben ohne Gewähr – prüfen Sie den Steuerauszug vor dem Einreichen. <a href="haftungsausschluss.html">Haftungsausschluss</a></div>
+      <div><strong>Inoffizielles Hilfsmittel, keine Steuerberatung.</strong> Kein Angebot einer Bank, eines Softwareherstellers oder einer Steuerverwaltung. Angaben ohne Gewähr. <strong>Sie sind für Ihre Steuererklärung selbst verantwortlich:</strong> Prüfen Sie alle Werte vor dem Einreichen. <a href="haftungsausschluss.html">Haftungsausschluss</a></div>
     </div>
 
     <section class="howto" aria-labelledby="howtoTitle">
       <div class="howto-head">
-        <h2 id="howtoTitle">In rund 2 Minuten zum Steuerauszug</h2>
-        <div class="howto-sub">Ca. 4 Klicks · keine Registrierung · nichts installieren</div>
+        <h2 id="howtoTitle">In rund 3 Minuten zum Steuerauszug</h2>
+        <div class="howto-sub">Wenige Klicks · Vorschau gratis · keine Registrierung · nichts installieren</div>
       </div>
       <ol class="howto-steps">
         <li><span class="n">1</span><div><div class="hs-t">Auszug hochladen</div><div class="hs-m"><span class="mi mi-upload"></span>1 Klick · ca. 10 Sek.</div><div class="hs-d">PDF oder CSV Ihrer Bank, wird automatisch erkannt.</div></div></li>
         <li><span class="n">2</span><div><div class="hs-t">Name &amp; Kanton</div><div class="hs-m"><span class="mi mi-edit"></span>2 Felder · ca. 30 Sek.</div><div class="hs-d">Jahr, Bank und Umrechnungskurse sind schon ausgefüllt.</div></div></li>
-        <li><span class="n">3</span><div><div class="hs-t">Erstellen &amp; herunterladen</div><div class="hs-m"><span class="mi mi-download"></span>2 Klicks · ca. 15 Sek.</div><div class="hs-d">Vorschau prüfen, dann PDF mit Barcode oder XML speichern.</div></div></li>
+        <li><span class="n">3</span><div><div class="hs-t">Erstellen &amp; herunterladen</div><div class="hs-m"><span class="mi mi-download"></span>3 Klicks · ca. 1 Min.</div><div class="hs-d">Werte prüfen und bestätigen, dann PDF mit Barcode oder XML speichern. <span id="howPrice"></span></div></div></li>
         <li><span class="n">4</span><div><div class="hs-t">In die Steuersoftware</div><div class="hs-m"><span class="mi mi-history"></span>ca. 1 Min.</div><div class="hs-d">Im Wertschriftenverzeichnis den E‑Steuerauszug importieren bzw. den Barcode einlesen.</div></div></li>
       </ol>
       <details class="fold howto-banks">
@@ -76,7 +77,7 @@
       <li data-step="1" class="active"><span class="n">1</span> Einlesen <span class="st-time">10 s</span></li>
       <li data-step="2"><span class="n">2</span> Prüfen <span class="st-time">nur bei CSV</span></li>
       <li data-step="3"><span class="n">3</span> Angaben <span class="st-time">30 s</span></li>
-      <li data-step="4"><span class="n">4</span> Vorschau &amp; Download <span class="st-time">15 s</span></li>
+      <li data-step="4"><span class="n">4</span> Vorschau &amp; Download <span class="st-time">1 min</span></li>
     </ol>
 
     <!-- STEP 1 -->
@@ -196,22 +197,28 @@
     <!-- STEP 4 -->
     <section class="card" id="resultCard" hidden>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-        <div><h2 style="margin-bottom:6px">4. Vorschau &amp; Download <span class="step-meta">1 Klick</span></h2><div id="badge"></div></div>
-        <div class="actions" style="margin-top:0">
-          <button class="btn ghost" id="dlBtn" type="button"><span class="mi mi-download"></span>XML</button>
-          <button class="btn primary" id="dlPdfBtn" type="button"><span class="mi mi-download"></span>PDF mit Barcode</button>
-        </div>
+        <div><h2 style="margin-bottom:6px">4. Vorschau &amp; Download <span class="step-meta">prüfen · bestätigen · speichern</span></h2><div id="badge"></div></div>
       </div>
-      <div id="priceNote" class="muted-note" style="margin-top:6px"></div>
-      <div id="pdfStatus" class="muted-note" style="margin-top:4px"></div>
       <div id="warnHost"></div>
       <div id="previewHost"></div>
+      <div class="ack">
+        <div class="ack-t"><span class="mi mi-warning"></span>Vor dem Download: bitte selbst prüfen</div>
+        <p>Vergleichen Sie mit den Originalbelegen Ihrer Bank: <strong>Bestände</strong> per 31.12., <strong>Dividenden und Zinsen</strong>, <strong>Verrechnungs‑ und Quellensteuer</strong>, <strong>Kontostände</strong> sowie allfällige Hinweise oben.</p>
+        <label class="check"><input type="checkbox" id="ackCheck"><span>Ich prüfe alle Angaben selbst und bin für meine Steuererklärung <strong>selbst verantwortlich</strong>. Taxli kann Fehler enthalten und ist keine Steuerberatung (<a href="haftungsausschluss.html" target="_blank" rel="noopener">Haftungsausschluss</a>).</span></label>
+        <div class="error" id="ackErr" role="alert" hidden></div>
+        <div class="actions">
+          <button class="btn primary" id="dlPdfBtn" type="button"><span class="mi mi-download"></span>PDF mit Barcode</button>
+          <button class="btn ghost" id="dlBtn" type="button"><span class="mi mi-download"></span>XML</button>
+        </div>
+        <div id="priceNote" class="muted-note" style="margin-top:6px"></div>
+        <div id="pdfStatus" class="muted-note" style="margin-top:4px" aria-live="polite"></div>
+      </div>
       <div class="next-steps">
         <div class="ns-title"><span class="mi mi-arrow"></span>So geht es weiter (ca. 1 Minute)</div>
         <ol>
           <li><strong>PDF mit Barcode</strong> speichern (für die meisten Kantone das Einfachste) oder die <strong>XML</strong>.</li>
           <li>Steuersoftware öffnen (z.&nbsp;B. SofTax), Wertschriftenverzeichnis → <em>E‑Steuerauszug importieren</em> bzw. Barcode einlesen.</li>
-          <li>Übernommene Titel kurz kontrollieren. Steuerwerte ergänzt die Software aus der offiziellen ESTV‑Kursliste.</li>
+          <li>Übernommene Titel und Beträge nochmals kontrollieren. Für die eingereichte Steuererklärung sind Sie verantwortlich. Steuerwerte ergänzt die Software aus der offiziellen ESTV‑Kursliste.</li>
         </ol>
         <p class="muted-note">Der Auszug ist selbst erstellt und <strong>nicht bank‑signiert</strong>.</p>
       </div>

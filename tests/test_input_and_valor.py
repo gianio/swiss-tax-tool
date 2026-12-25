@@ -25,7 +25,7 @@ def test_parse_input_detects_pdf():
 
 
 def test_split_name():
-    assert split_name("Gian-Andri Morf") == ("Gian-Andri", "Morf")
+    assert split_name("Anna-Lena Muster") == ("Anna-Lena", "Muster")
     assert split_name("Max Muster") == ("Max", "Muster")
     assert split_name("") == ("", "")
 

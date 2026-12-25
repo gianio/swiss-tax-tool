@@ -17,6 +17,7 @@ let txns = null, cashBalances = [], account = {}, currencies = [], sourceLabel =
 let importSkipped = [], importWarnings = [];
 let table = null;
 let lastXml = null, lastCfg = null;
+let bankName = ""; // detected bank, used for the file name only
 
 const chf = (n) => new Intl.NumberFormat("de-CH", { style: "currency", currency: "CHF", maximumFractionDigits: 2 }).format(n || 0);
 const num = (n, d = 0) => new Intl.NumberFormat("de-CH", { minimumFractionDigits: d, maximumFractionDigits: d }).format(n || 0);
@@ -29,6 +30,7 @@ $("themeToggle").addEventListener("click", () => {
   root.setAttribute("data-theme", dark ? "light" : "dark");
 });
 SQConsent.show();
+$("howPrice").textContent = SQPay.isLocked() ? `CHF ${SQPay.priceChf} pro Steuerauszug.` : "Zurzeit kostenlos.";
 $("showConsent").addEventListener("click", () => SQConsent.show(true));
 
 function setStep(n) {
@@ -42,7 +44,7 @@ function showErr(id, msg) { const el = $(id); el.textContent = msg; el.hidden = 
 function resetAfterSource() {
   ["mapCard", "manualCard", "formCard", "resultCard"].forEach((id) => ($(id).hidden = true));
   $("dashboardHost").innerHTML = "";
-  lastXml = null; cashBalances = []; account = {}; importSkipped = []; importWarnings = []; txns = null; reparse = null;
+  lastXml = null; cashBalances = []; account = {}; importSkipped = []; importWarnings = []; txns = null; reparse = null; bankName = "";
   if (!$("f_institution").dataset.touched) $("f_institution").value = "Musterbank AG";
 }
 
@@ -62,7 +64,7 @@ function useBroker(r, label, again) {
   reparse = again || null;
   txns = r.transactions; cashBalances = r.balances; account = r.account;
   importWarnings = r.warnings || [];
-  sourceLabel = label;
+  sourceLabel = label; bankName = label.split(" – ")[0];
   $("parseStatus").textContent = `✓ ${label}: ${txns.length} Transaktionen, ${cashBalances.length} Kontostände` +
     (importWarnings.length ? ` · ${importWarnings.length} Hinweis${importWarnings.length > 1 ? "e" : ""}` : "");
   goToForm();
@@ -90,7 +92,7 @@ async function loadFile(file) {
         throw new Error(e.message + " – Automatisch gelesen werden PDF‑Auszüge von Swissquote, Interactive Brokers und Revolut. Für andere Banken laden Sie bitte den CSV‑Export aus dem E‑Banking hoch oder erfassen die Werte manuell.");
       }
       txns = k.transactions; cashBalances = k.balances; account = k.account;
-      sourceLabel = "Swissquote‑Kontoauszug (PDF)";
+      sourceLabel = "Swissquote‑Kontoauszug (PDF)"; bankName = "Swissquote";
       $("parseStatus").textContent = `✓ ${sourceLabel}: ${txns.length} Transaktionen, ${k.balances.length} Kontostände`;
       return goToForm();
     }
@@ -103,7 +105,7 @@ async function loadFile(file) {
     table = SQImport.readTable(text);
     if (SQImport.isSwissquote(table.header)) {
       txns = SQCore.parseCsv(text);
-      sourceLabel = "Swissquote‑Transaktionsexport (CSV)";
+      sourceLabel = "Swissquote‑Transaktionsexport (CSV)"; bankName = "Swissquote";
       $("parseStatus").textContent = `✓ ${sourceLabel}: ${txns.length} Transaktionen`;
       return goToForm();
     }
@@ -384,12 +386,17 @@ $("f_year").addEventListener("change", () => {
   renderFx();
 });
 
-$("genBtn").addEventListener("click", () => {
+$("genBtn").addEventListener("click", async () => {
+  const btn = $("genBtn");
+  if (btn.disabled) return;
+  btn.disabled = true;
   try {
     const cfg = collectCfg();
     const problem = validateCfg(cfg);
     showErr("formErr", problem);
     if (problem) return;
+    // One purchase = this account and tax year (never sent anywhere).
+    await SQPay.setContext([cfg.taxYear, sourceLabel.replace(/\s*\((PDF|CSV)\)$/, ""), account.customerNumber || cfg.clientNumber].join("|"));
     const res = SQCore.classify(txns || [], "CH");
     const out = SQCore.buildXml(res, cfg);
     const sum = SQCore.summarize(res, cfg, cashBalances);
@@ -403,17 +410,35 @@ $("genBtn").addEventListener("click", () => {
     $("warnHost").innerHTML = warns.length
       ? `<details class="fold"><summary><span class="mi mi-warning"></span>${warns.length} Hinweis${warns.length > 1 ? "e" : ""} zur Datenqualität</summary><ul class="muted-note">${warns.slice(0, 40).map((w) => `<li>${esc(w)}</li>`).join("")}</ul></details>` : "";
     $("priceNote").textContent = SQPay.isLocked()
-      ? `Download einmalig CHF ${SQPay.priceChf} · Bezahlung mit TWINT oder Kreditkarte`
-      : (SQPay.isSoft() ? `Testphase: Download kostenlos (später CHF ${SQPay.priceChf} pro Steuerjahr).` : "Download derzeit kostenlos.");
+      ? `Download einmalig CHF ${SQPay.priceChf} · TWINT oder Kreditkarte`
+      : (SQPay.isSoft() ? `Testphase: Download kostenlos (später CHF ${SQPay.priceChf} pro Steuerauszug).` : "✓ Download freigeschaltet");
+    $("ackCheck").checked = false; showErr("ackErr", "");
     $("previewHost").innerHTML = previewHtml(cfg, out, res, SQPay.isLocked());
     $("resultCard").hidden = false; setStep(4);
     $("dashboardHost").innerHTML = dashboardHtml(sum);
     $("resultCard").scrollIntoView({ behavior: "smooth" });
   } catch (e) { showErr("formErr", e.message); }
+  finally { btn.disabled = false; }
 });
 
 // ---- downloads (behind the optional paywall) -------------------------------------
+// Users confirm that they checked the result themselves, before paying.
+function acknowledged() {
+  const ok = $("ackCheck").checked;
+  showErr("ackErr", ok ? "" : "Bitte zuerst bestätigen, dass Sie alle Angaben selbst prüfen.");
+  if (!ok) $("ackCheck").focus();
+  return ok;
+}
+$("ackCheck").addEventListener("change", () => { if ($("ackCheck").checked) showErr("ackErr", ""); });
+// Bank and tax year appear in the file name, not on the PDF.
+function fileName(ext) {
+  const inst = $("f_institution").value.trim();
+  const bank = $("f_institution").dataset.touched && inst ? inst : (bankName || (inst === "Musterbank AG" ? "" : inst));
+  const slug = bank.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+  return ["Steuerauszug", lastCfg.taxYear, slug].filter(Boolean).join("_") + "." + ext;
+}
 async function unlockOrAbort(kind) {
+  if (!acknowledged()) return false;
   const wasLocked = SQPay.isLocked();
   const ok = await SQPay.requireUnlock(kind);
   if (ok && wasLocked && lastCfg) $("previewHost").innerHTML = previewHtml(lastCfg, null, null, false);
@@ -422,7 +447,7 @@ async function unlockOrAbort(kind) {
 }
 $("dlBtn").addEventListener("click", async () => {
   if (!lastXml || !(await unlockOrAbort("xml"))) return;
-  download(new Blob([lastXml], { type: "application/xml" }), `eCH-0196_${$("f_year").value}.xml`);
+  download(new Blob([lastXml], { type: "application/xml" }), fileName("xml"));
 });
 $("dlPdfBtn").addEventListener("click", async () => {
   if (!lastXml || !(await unlockOrAbort("pdf"))) return;
@@ -431,11 +456,10 @@ $("dlPdfBtn").addEventListener("click", async () => {
   btn.innerHTML = '<span class="spinner"></span>Erzeuge …';
   try {
     const idM = lastXml.match(/\bid="([^"]+)"/);
-    const y = Number($("f_year").value);
+    const y = lastCfg.taxYear;
     const creationTs = Date.UTC(y, 11, 31, 12, 0, 0) / 1000;
-    const institution = $("f_institution").value.trim() || "Musterbank AG";
-    const pdfBytes = await SQBarcode.generate(lastXml, { statementId: idM ? idM[1] : "STATEMENT", creationTs, taxYear: y, institution }, setP);
-    download(new Blob([pdfBytes], { type: "application/pdf" }), `eCH-0196_${y}.pdf`);
+    const pdfBytes = await SQBarcode.generate(lastXml, { statementId: idM ? idM[1] : "STATEMENT", creationTs, taxYear: y }, setP);
+    download(new Blob([pdfBytes], { type: "application/pdf" }), fileName("pdf"));
     setP("✓ Barcode‑PDF erzeugt.");
   } catch (e) { setP("⚠ " + e.message); }
   finally { btn.disabled = false; btn.textContent = orig; }
@@ -472,8 +496,9 @@ function previewHtml(cfg, out, res, locked) {
   const cash = (cfg.cashBalances || []).filter((b) => b.currency !== "XAU");
   return `<div class="statement-preview" aria-label="Vorschau Steuerauszug">
     <div class="sp-head">
-      <div><div class="sp-bank">${esc(cfg.institution)}</div><div class="sp-title">Steuerauszug per 31.12.${esc(cfg.taxYear)}</div></div>
+      <div><div class="sp-bank">Steuerauszug ${esc(cfg.taxYear)}</div><div class="sp-title">per 31.12.${esc(cfg.taxYear)} · selbst erstellt</div></div>
       <dl class="sp-meta">
+        <dt>Depotstelle</dt><dd>${esc(cfg.institution)}</dd>
         <dt>Kunde</dt><dd>${esc(cfg.firstName)} ${esc(cfg.lastName)}</dd>
         <dt>Kdnr.</dt><dd>${esc(cfg.clientNumber || "—")}</dd>
         <dt>Periode</dt><dd>01.01.${esc(cfg.taxYear)} – 31.12.${esc(cfg.taxYear)}</dd>
@@ -481,7 +506,7 @@ function previewHtml(cfg, out, res, locked) {
       </dl>
     </div>
     <table class="sp-totals"><thead><tr><th>Steuerwert 31.12.</th><th>Bruttoertrag A<br><span class="desc">mit VSt</span></th><th>Bruttoertrag B<br><span class="desc">ohne VSt</span></th><th>VSt‑Anspruch</th></tr></thead>
-      <tbody><tr><td>${cfg.taxValueMode === "estimate" ? chf(t.taxValue) : (t.cashTax ? chf(t.cashTax) + " + Kursliste" : "gem. Kursliste")}</td><td>${chf(t.grossA)}</td><td>${chf(t.grossB)}</td><td>${chf(t.wht)}</td></tr></tbody></table>
+      <tbody><tr><td data-l="Steuerwert 31.12.">${cfg.taxValueMode === "estimate" ? chf(t.taxValue) : (t.cashTax ? chf(t.cashTax) + " + Kursliste" : "gem. Kursliste")}</td><td data-l="Bruttoertrag A (mit VSt)">${chf(t.grossA)}</td><td data-l="Bruttoertrag B (ohne VSt)">${chf(t.grossB)}</td><td data-l="VSt‑Anspruch">${chf(t.wht)}</td></tr></tbody></table>
     <div class="sp-sub">Wertschriftenverzeichnis · ${secRows.length} Position${secRows.length === 1 ? "" : "en"}</div>
     <div class="table-wrap sp-wrap"><table>
       <thead><tr><th>Valor</th><th>ISIN</th><th>Bezeichnung</th><th class=num>Bestand 31.12.</th><th class=num>Ertrag A CHF</th><th class=num>Ertrag B CHF</th></tr></thead>
