@@ -398,17 +398,26 @@ $("genBtn").addEventListener("click", async () => {
     // One purchase = this account and tax year (never sent anywhere).
     await SQPay.setContext([cfg.taxYear, sourceLabel.replace(/\s*\((PDF|CSV)\)$/, ""), account.customerNumber || cfg.clientNumber].join("|"));
     const res = SQCore.classify(txns || [], "CH");
+    // Bookings that were not recognised are missing from the statement. A few
+    // are flagged; above 10 % the format is not understood, so nothing is sold.
+    const missing = res.ignored + importSkipped.filter((s) => s.reason !== "ignoriert").length;
+    const total = (txns || []).length + importSkipped.filter((s) => s.reason !== "ignoriert").length;
+    const blocked = missing > 0 && missing > total * 0.1;
     const out = SQCore.buildXml(res, cfg);
     const sum = SQCore.summarize(res, cfg, cashBalances);
-    lastXml = out.xml; lastCfg = cfg;
+    lastXml = blocked ? null : out.xml; lastCfg = cfg;
     const wf = !new DOMParser().parseFromString(out.xml, "application/xml").querySelector("parsererror");
-    $("badge").innerHTML = (wf
+    $("badge").innerHTML = blocked ? '<span class="badge bad">✗ Auszug unvollständig</span>' : (wf
       ? `<span class="badge ok"><span class="mi mi-check-circle"></span>eCH‑0196 v2.2 · Kanton ${esc(cfg.canton)} · ${esc(cfg.taxYear)}</span>`
       : '<span class="badge bad">✗ XML‑Fehler</span>')
       + (out.carriedCount ? ` <span class="badge ok"><span class="mi mi-history"></span>${out.carriedCount} aus Vorjahr weitergeführt</span>` : "");
     const warns = importWarnings.concat(res.warnings).concat(importSkipped.filter((s) => s.reason !== "ignoriert").map((s) => `Zeile ${s.line}: ${s.reason}`));
-    $("warnHost").innerHTML = warns.length
-      ? `<details class="fold"><summary><span class="mi mi-warning"></span>${warns.length} Hinweis${warns.length > 1 ? "e" : ""} zur Datenqualität</summary><ul class="muted-note">${warns.slice(0, 40).map((w) => `<li>${esc(w)}</li>`).join("")}</ul></details>` : "";
+    $("warnHost").innerHTML = (missing ? `<div class="banner err" role="alert"><span class="ico mi mi-warning"></span><div><strong>${missing} von ${total} Buchungen wurden nicht erkannt und fehlen im Auszug.</strong> ${blocked
+      ? "Das Format dieser Datei wird noch nicht unterstützt. Download und Zahlung sind deshalb gesperrt. Bitte versuchen Sie den CSV‑Export Ihrer Bank."
+      : "Bitte prüfen Sie die Hinweise unten und ergänzen Sie steuerrelevante Buchungen selbst."}</div></div>` : "") + (warns.length
+      ? `<details class="fold"><summary><span class="mi mi-warning"></span>${warns.length} Hinweis${warns.length > 1 ? "e" : ""} zur Datenqualität</summary><ul class="muted-note">${warns.slice(0, 40).map((w) => `<li>${esc(w)}</li>`).join("")}</ul></details>` : "");
+    $("resultCard").classList.toggle("incomplete", blocked);
+    $("dashboardHost").classList.toggle("incomplete", blocked);
     $("priceNote").textContent = SQPay.isLocked()
       ? `Download einmalig CHF ${SQPay.priceChf} · TWINT oder Kreditkarte`
       : (SQPay.isSoft() ? `Testphase: Download kostenlos (später CHF ${SQPay.priceChf} pro Steuerauszug).` : "✓ Download freigeschaltet");

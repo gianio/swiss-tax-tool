@@ -105,3 +105,13 @@ def test_configure_all(site):
 def test_configure_rejects_bad_api_url(site, bad):
     with pytest.raises(SystemExit):
         configure(site, {"PAYMENT_API_URL": bad})
+
+
+def test_unknown_bookings_are_counted_as_missing():
+    js = """const c=require('./web/core.js');
+      const t=(type,row)=>({row,dateKey:20250105,date:'2025-01-05',type,symbol:'X',name:'X',isin:'US0378331005',
+        quantity:1,unitPrice:10,costs:0,net:10,currency:'USD'});
+      const r=c.classify([t('Kauf',1),t('1000000001 Verkaufen - MUSTER ORD',2),t('1000000002 Dividende - MUSTER ORD',3)],'CH');
+      console.log(r.ignored, r.warnings.length)"""
+    out = subprocess.run(["node", "-e", js], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    assert out.split() == ["2", "2"]

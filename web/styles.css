@@ -203,6 +203,9 @@ select option { background: var(--md-surface-lowest); color: var(--md-on-surface
 .banner.warn { background: var(--md-surface-container); color: var(--md-on-surface); }
 .banner.warn .ico { color: var(--md-on-surface-variant); }
 .banner.info .ico { color: var(--md-primary); }
+.banner.err { background: var(--md-error-container); color: var(--md-on-error-container); margin-top: 12px; }
+/* Too many bookings not recognised: no preview, figures, payment or download. */
+.incomplete #previewHost, .incomplete .ack, .incomplete .next-steps, #dashboardHost.incomplete { display: none; }
 
 /* ---- Fold (expansion panel) ---- */
 .fold { margin-top: 16px; border-radius: var(--shape-md); background: var(--md-surface-low); padding: 0 16px; }
