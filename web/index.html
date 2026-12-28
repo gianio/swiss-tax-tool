@@ -34,77 +34,97 @@
       </div>
     </header>
 
+    <div class="intro">
     <section class="hero" aria-labelledby="heroTitle">
-      <h2 id="heroTitle">Läuft lokal. Ihre Daten bleiben bei Ihnen.</h2>
-      <p>Der Steuerauszug wird vollständig in Ihrem Browser erstellt. Kontoauszüge werden weder hochgeladen noch gespeichert – schliessen Sie den Tab, ist alles weg.</p>
+      <div class="time-badge"><span class="mi mi-history"></span>Dauer: ca. 3 Minuten</div>
+      <h2 id="heroTitle">Vom Kontoauszug zum Steuerauszug</h2>
+      <p>Laden Sie den Auszug Ihrer Bank hoch. Taxtli erstellt daraus den Steuerauszug mit Barcode für Ihre Steuererklärung.</p>
+      <div class="need">
+        <div class="need-t">Das brauchen Sie</div>
+        <ul>
+          <li><span class="mi mi-receipt"></span><span><strong>Kontoauszug für das ganze Jahr</strong> (01.01. bis 31.12.) als PDF oder CSV</span></li>
+          <li><span class="mi mi-edit"></span><span>Ihren <strong>Namen und Wohnkanton</strong></span></li>
+        </ul>
+      </div>
+      <button class="btn primary" id="startBtn" type="button"><span class="mi mi-upload"></span>Auszug auswählen</button>
       <div class="chips" role="list">
-        <span class="chip" role="listitem"><span class="mi mi-devices"></span>Läuft lokal im Browser</span>
-        <span class="chip" role="listitem"><span class="mi mi-cloud-off"></span>Kein Upload</span>
-        <span class="chip" role="listitem"><span class="mi mi-delete"></span>Keine Datenspeicherung</span>
-        <span class="chip" role="listitem"><span class="mi mi-visibility-off"></span>Kein Tracking, keine Cookies</span>
+        <span class="chip" role="listitem"><span class="mi mi-cloud-off"></span>Kein Upload, alles bleibt auf Ihrem Gerät</span>
+        <span class="chip" role="listitem"><span class="mi mi-visibility-off"></span>Keine Registrierung, kein Tracking</span>
+        <span class="chip" role="listitem"><span class="mi mi-check-circle"></span>Vorschau gratis. <span id="howPrice"></span></span>
       </div>
     </section>
 
-    <div class="banner warn" style="margin:0 0 16px">
-      <span class="ico mi mi-info"></span>
-      <div><strong>Inoffizielles Hilfsmittel, keine Steuerberatung.</strong> Kein Angebot einer Bank, eines Softwareherstellers oder einer Steuerverwaltung. Angaben ohne Gewähr. <strong>Sie sind für Ihre Steuererklärung selbst verantwortlich:</strong> Prüfen Sie alle Werte vor dem Einreichen. <a href="haftungsausschluss.html">Haftungsausschluss</a></div>
+    <section class="guide" aria-labelledby="guideTitle">
+      <h2 id="guideTitle">So läuft es ab</h2>
+      <ol class="guide-steps">
+        <li>
+          <div class="g-head"><span class="n">1</span><span class="g-t">Auszug hochladen</span><span class="g-time">ca. 10 Sek.</span></div>
+          <dl><dt>Sie</dt><dd>wählen die Datei aus.</dd><dt>Taxtli</dt><dd>erkennt die Bank und liest alle Buchungen.</dd></dl>
+        </li>
+        <li>
+          <div class="g-head"><span class="n">2</span><span class="g-t">Angaben ergänzen</span><span class="g-time">ca. 30 Sek.</span></div>
+          <dl><dt>Sie</dt><dd>tragen Name und Kanton ein.</dd><dt>Taxtli</dt><dd>füllt Jahr, Bank und Umrechnungskurse aus.</dd></dl>
+        </li>
+        <li>
+          <div class="g-head"><span class="n">3</span><span class="g-t">Prüfen &amp; speichern</span><span class="g-time">ca. 1 Min.</span></div>
+          <dl><dt>Sie</dt><dd>kontrollieren die Werte, bestätigen und laden herunter.</dd><dt>Taxtli</dt><dd>zeigt die Vorschau und erstellt PDF mit Barcode und XML.</dd></dl>
+        </li>
+        <li>
+          <div class="g-head"><span class="n">4</span><span class="g-t">Importieren</span><span class="g-time">ca. 1 Min.</span></div>
+          <dl><dt>Sie</dt><dd>lesen die Datei in Ihrer Steuersoftware ein.</dd><dt>Taxtli</dt><dd>ist hier fertig. Die Software ergänzt die Steuerwerte.</dd></dl>
+        </li>
+      </ol>
+      <p class="own-check"><span class="mi mi-info"></span><span><strong>Inoffizielles Hilfsmittel, keine Steuerberatung.</strong> Kein Angebot einer Bank, eines Softwareherstellers oder einer Steuerverwaltung. Angaben ohne Gewähr. <strong>Sie sind für Ihre Steuererklärung selbst verantwortlich:</strong> Prüfen Sie alle Werte vor dem Einreichen. <a href="haftungsausschluss.html">Haftungsausschluss</a></span></p>
+    </section>
     </div>
 
-    <section class="howto" aria-labelledby="howtoTitle">
-      <div class="howto-head">
-        <h2 id="howtoTitle">In rund 3 Minuten zum Steuerauszug</h2>
-        <div class="howto-sub">Wenige Klicks · Vorschau gratis · keine Registrierung · nichts installieren</div>
-      </div>
-      <ol class="howto-steps">
-        <li><span class="n">1</span><div><div class="hs-t">Auszug hochladen</div><div class="hs-m"><span class="mi mi-upload"></span>1 Klick · ca. 10 Sek.</div><div class="hs-d">PDF oder CSV Ihrer Bank, wird automatisch erkannt.</div></div></li>
-        <li><span class="n">2</span><div><div class="hs-t">Name &amp; Kanton</div><div class="hs-m"><span class="mi mi-edit"></span>2 Felder · ca. 30 Sek.</div><div class="hs-d">Jahr, Bank und Umrechnungskurse sind schon ausgefüllt.</div></div></li>
-        <li><span class="n">3</span><div><div class="hs-t">Erstellen &amp; herunterladen</div><div class="hs-m"><span class="mi mi-download"></span>3 Klicks · ca. 1 Min.</div><div class="hs-d">Werte prüfen und bestätigen, dann PDF mit Barcode oder XML speichern. <span id="howPrice"></span></div></div></li>
-        <li><span class="n">4</span><div><div class="hs-t">In die Steuersoftware</div><div class="hs-m"><span class="mi mi-history"></span>ca. 1 Min.</div><div class="hs-d">Im Wertschriftenverzeichnis den E‑Steuerauszug importieren bzw. den Barcode einlesen.</div></div></li>
+    <div class="progress" id="progress">
+      <ol class="stepper" id="stepper" aria-label="Fortschritt">
+        <li data-step="1" class="active"><span class="n">1</span><span class="st-l">Hochladen</span></li>
+        <li data-step="2"><span class="n">2</span><span class="st-l">Angaben</span></li>
+        <li data-step="3"><span class="n">3</span><span class="st-l">Prüfen &amp; speichern</span></li>
+        <li data-step="4"><span class="n">4</span><span class="st-l">Importieren</span></li>
       </ol>
-      <details class="fold howto-banks">
-        <summary><span class="mi mi-info"></span>Wo finde ich meinen Auszug?</summary>
-        <ul class="bank-help">
-          <li><strong>Interactive Brokers:</strong> Client Portal → Performance &amp; Berichte → Kontoauszüge → <em>Aktivität</em> (Activity Statement), Zeitraum <em>Jährlich</em> / 01.01.–31.12., Format PDF oder CSV.</li>
-          <li><strong>Revolut:</strong> App → Investieren → Dokumente → <em>Kontoauszug</em> (Account Statement) für das Steuerjahr als PDF. Der CSV‑Export geht auch, enthält aber keine Gebühren und ISIN.</li>
-          <li><strong>Swissquote:</strong> <em>Kontoauszug</em> des ganzen Jahres (01.01. bis 31.12.) als PDF, nicht die «Transaktionsaufstellung». Alternativ die Transaktionsliste als CSV exportieren.</li>
-          <li><strong>Andere Banken:</strong> Im E‑Banking unter Transaktionen/Bewegungen den Zeitraum 01.01.–31.12. als CSV exportieren. Ohne Export: <em>Manuell erfassen</em>.</li>
-        </ul>
-        <p class="muted-note">Menünamen können je nach App‑Version leicht abweichen. Wichtig ist ein Auszug für das <strong>ganze Steuerjahr</strong> (1.1.–31.12.).</p>
-      </details>
-    </section>
-
-    <ol class="stepper" id="stepper" aria-label="Fortschritt">
-      <li data-step="1" class="active"><span class="n">1</span> Einlesen <span class="st-time">10 s</span></li>
-      <li data-step="2"><span class="n">2</span> Prüfen <span class="st-time">nur bei CSV</span></li>
-      <li data-step="3"><span class="n">3</span> Angaben <span class="st-time">30 s</span></li>
-      <li data-step="4"><span class="n">4</span> Vorschau &amp; Download <span class="st-time">1 min</span></li>
-    </ol>
+      <div class="progress-text" id="progressText" aria-live="polite">Schritt 1 von 4 · noch ca. 3 Min.</div>
+    </div>
 
     <!-- STEP 1 -->
     <section class="card" id="srcCard">
-      <h2>1. Kontoauszug einlesen <span class="step-meta">1 Klick · ca. 10 Sek.</span></h2>
-      <div class="source-grid">
-        <div class="source"><span class="mi mi-receipt"></span><div><div class="src-t">Swissquote · Interactive Brokers · Revolut</div><div class="src-d">PDF‑Auszug oder CSV‑Export – wird automatisch erkannt.</div></div></div>
-        <div class="source"><span class="mi mi-upload"></span><div><div class="src-t">Jede andere Bank</div><div class="src-d">CSV/TXT‑Export aus dem E‑Banking – Spalten werden erkannt und lassen sich zuordnen.</div></div></div>
-        <div class="source"><span class="mi mi-edit"></span><div><div class="src-t">Ohne Export</div><div class="src-d">Bestände, Erträge und Kontostände aus dem Vermögensausweis manuell erfassen.</div></div></div>
+      <div class="src-done">
+        <div><span class="mi mi-check-circle"></span><strong>Schritt 1 erledigt.</strong> <span id="srcSummary"></span></div>
+        <button class="btn text" id="changeFile" type="button">Andere Datei</button>
       </div>
+      <div class="src-body">
+      <h2>1. Auszug hochladen <span class="step-meta">ca. 10 Sek.</span></h2>
+      <p class="todo">Wählen Sie den <strong>Kontoauszug für das ganze Steuerjahr</strong> aus. Den Rest erkennt Taxtli selbst.</p>
       <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Datei auswählen">
         <div class="dz-ico"><span class="mi mi-upload"></span></div>
         <div class="big">Datei hierher ziehen oder klicken</div>
-        <div class="small"><code>CSV</code>, <code>TXT</code> oder <code>PDF</code> (Swissquote, Interactive Brokers, Revolut) · wird nur lokal im Browser gelesen, nicht hochgeladen</div>
+        <div class="small"><code>PDF</code> oder <code>CSV</code> · wird nur auf Ihrem Gerät gelesen</div>
         <div class="file" id="fileName" hidden></div>
       </div>
       <input type="file" id="fileInput" accept=".csv,.txt,.tsv,.pdf,text/csv,text/plain,application/pdf">
+      <div id="parseStatus" class="muted-note" style="margin-top:8px" aria-live="polite"></div>
+      <div class="error" id="err" role="alert" hidden></div>
+      <details class="fold howto-banks">
+        <summary><span class="mi mi-info"></span>Wo finde ich meinen Auszug?</summary>
+        <ul class="bank-help">
+          <li><strong>Swissquote:</strong> <em>Kontoauszug</em> des ganzen Jahres (01.01. bis 31.12.) als PDF, nicht die «Transaktionsaufstellung». Alternativ die Transaktionsliste als CSV exportieren.</li>
+          <li><strong>Interactive Brokers:</strong> Client Portal → Performance &amp; Berichte → Kontoauszüge → <em>Aktivität</em> (Activity Statement), Zeitraum <em>Jährlich</em>, Format PDF oder CSV.</li>
+          <li><strong>Revolut:</strong> App → Investieren → Dokumente → <em>Kontoauszug</em> (Account Statement) für das Steuerjahr als PDF. Der CSV‑Export geht auch, enthält aber keine Gebühren und ISIN.</li>
+          <li><strong>Andere Banken:</strong> Im E‑Banking die Transaktionen vom 01.01. bis 31.12. als CSV exportieren. Sie prüfen dann kurz die Spalten (ca. 1 Min. mehr).</li>
+        </ul>
+        <p class="muted-note">Menünamen können je nach App‑Version leicht abweichen.</p>
+      </details>
       <div class="actions" style="margin-top:12px">
-        <button class="btn ghost" id="manualBtn" type="button"><span class="mi mi-edit"></span>Ohne Datei manuell erfassen</button>
+        <button class="btn text" id="manualBtn" type="button"><span class="mi mi-edit"></span>Keine Datei? Manuell erfassen</button>
       </div>
-      <div id="parseStatus" class="muted-note" style="margin-top:8px"></div>
-      <div class="error" id="err" hidden></div>
+      </div>
     </section>
 
     <!-- STEP 2a: column mapping for generic CSV -->
     <section class="card" id="mapCard" hidden>
-      <h2>2. Spalten &amp; Transaktionsarten zuordnen</h2>
+      <h2>Zwischenschritt: Spalten prüfen <span class="step-meta">ca. 1 Min.</span></h2>
       <p class="hint">Die Spalten wurden automatisch erkannt. Bitte kontrollieren Sie die Zuordnung – die Vorschau unten aktualisiert sich sofort.</p>
       <div id="profileNote"></div>
       <div class="grid3" id="mapGrid"></div>
@@ -129,7 +149,7 @@
 
     <!-- STEP 2b: manual entry -->
     <section class="card" id="manualCard" hidden>
-      <h2>2. Angaben manuell erfassen</h2>
+      <h2>Werte manuell erfassen</h2>
       <p class="hint">Übertragen Sie die Werte aus dem Vermögens‑ oder Steuerausweis Ihrer Bank. Minimal genügt <strong>Bestand 31.12.</strong> je Wertschrift; ergänzen Sie Dividenden, Käufe/Verkäufe und Kontostände, soweit vorhanden. Beträge in Originalwährung, Dezimalpunkt.</p>
       <div class="table-wrap"><table class="edit-table" id="manualTable">
         <thead><tr><th>Art</th><th>Datum</th><th>ISIN</th><th>Bezeichnung</th><th class="num">Stück</th><th class="num">Betrag netto</th><th class="num">Steuer/Gebühr</th><th>Whg.</th><th></th></tr></thead>
@@ -143,8 +163,8 @@
 
     <!-- STEP 3 -->
     <section class="card" id="formCard" hidden>
-      <h2>3. Angaben zum Steuerauszug <span class="step-meta">ca. 30 Sek.</span></h2>
-      <div class="banner ok-banner" style="margin-bottom:12px"><span class="ico mi mi-check-circle"></span><div>Nötig sind nur <strong>Vorname, Nachname und Wohnkanton</strong>. Steuerjahr, Bank und Umrechnungskurse sind bereits ausgefüllt, die aufklappbaren Abschnitte sind optional.</div></div>
+      <h2>2. Angaben ergänzen <span class="step-meta">ca. 30 Sek.</span></h2>
+      <p class="todo">Füllen Sie nur die Felder mit <span class="req">*</span> aus: <strong>Vorname, Nachname, Wohnkanton</strong>. Alles andere ist schon ausgefüllt oder freiwillig.</p>
       <div class="subhead">Steuerpflichtige Person</div>
       <div class="grid3">
         <div class="field"><label for="f_first">Vorname <span class="req">*</span></label><input id="f_first" autocomplete="off"></div>
@@ -197,8 +217,9 @@
     <!-- STEP 4 -->
     <section class="card" id="resultCard" hidden>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
-        <div><h2 style="margin-bottom:6px">4. Vorschau &amp; Download <span class="step-meta">prüfen · bestätigen · speichern</span></h2><div id="badge"></div></div>
+        <div><h2 style="margin-bottom:6px">3. Prüfen &amp; speichern <span class="step-meta">ca. 1 Min.</span></h2><div id="badge"></div></div>
       </div>
+      <ol class="todo-list"><li>Vorschau mit Ihren Bankbelegen vergleichen</li><li>Unten das Häkchen setzen</li><li><strong>PDF mit Barcode</strong> herunterladen</li></ol>
       <div id="warnHost"></div>
       <div id="previewHost"></div>
       <div class="ack">
@@ -214,7 +235,7 @@
         <div id="pdfStatus" class="muted-note" style="margin-top:4px" aria-live="polite"></div>
       </div>
       <div class="next-steps">
-        <div class="ns-title"><span class="mi mi-arrow"></span>So geht es weiter (ca. 1 Minute)</div>
+        <div class="ns-title"><span class="mi mi-arrow"></span>4. Importieren (ca. 1 Min.)</div>
         <ol>
           <li><strong>PDF mit Barcode</strong> speichern (für die meisten Kantone das Einfachste) oder die <strong>XML</strong>.</li>
           <li>Steuersoftware öffnen (z.&nbsp;B. SofTax), Wertschriftenverzeichnis → <em>E‑Steuerauszug importieren</em> bzw. Barcode einlesen.</li>

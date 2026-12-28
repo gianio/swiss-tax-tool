@@ -33,20 +33,36 @@ SQConsent.show();
 $("howPrice").textContent = SQPay.isLocked() ? `CHF ${SQPay.priceChf} pro Steuerauszug.` : "Zurzeit kostenlos.";
 $("showConsent").addEventListener("click", () => SQConsent.show(true));
 
-function setStep(n) {
+// Card stages: 1 file, 2 column check, 3 details, 4 result. The progress bar
+// shows the user's four steps; the column check still belongs to step 1.
+const LEFT = { 1: "noch ca. 3 Min.", 2: "noch ca. 2–3 Min.", 3: "noch ca. 2 Min.", 4: "fast fertig" };
+function progress(step) {
   document.querySelectorAll("#stepper li").forEach((li) => {
     const s = +li.dataset.step;
-    li.classList.toggle("active", s === n);
-    li.classList.toggle("done", s < n);
+    li.classList.toggle("active", s === step);
+    li.classList.toggle("done", s < step);
   });
+  $("progressText").textContent = `Schritt ${step} von 4 · ${LEFT[step]}`;
+}
+function setStep(n) {
+  progress({ 1: 1, 2: 1, 3: 2, 4: 3 }[n]);
+  // Once started, only the current task stays on screen.
+  document.body.classList.toggle("working", n > 1);
+  $("srcCard").classList.toggle("collapsed", n > 2);
+  if (n > 2) $("srcSummary").textContent = $("parseStatus").textContent.replace(/^✓\s*/, "") || "Werte manuell erfasst.";
 }
 function showErr(id, msg) { const el = $(id); el.textContent = msg; el.hidden = !msg; }
 function resetAfterSource() {
+  setStep(1);
   ["mapCard", "manualCard", "formCard", "resultCard"].forEach((id) => ($(id).hidden = true));
   $("dashboardHost").innerHTML = "";
   lastXml = null; cashBalances = []; account = {}; importSkipped = []; importWarnings = []; txns = null; reparse = null; bankName = "";
   if (!$("f_institution").dataset.touched) $("f_institution").value = "Musterbank AG";
 }
+
+// ---- intro & progress -------------------------------------------------------
+$("startBtn").addEventListener("click", () => $("fileInput").click());
+$("changeFile").addEventListener("click", () => $("fileInput").click());
 
 // ---- step 1: file ------------------------------------------------------------
 const dz = $("dropzone"), fi = $("fileInput");
@@ -458,6 +474,7 @@ async function unlockOrAbort(kind) {
 $("dlBtn").addEventListener("click", async () => {
   if (!lastXml || !(await unlockOrAbort("xml"))) return;
   download(new Blob([lastXml], { type: "application/xml" }), fileName("xml"));
+  progress(4);
 });
 $("dlPdfBtn").addEventListener("click", async () => {
   if (!lastXml || !(await unlockOrAbort("pdf"))) return;
@@ -470,7 +487,8 @@ $("dlPdfBtn").addEventListener("click", async () => {
     const creationTs = Date.UTC(y, 11, 31, 12, 0, 0) / 1000;
     const pdfBytes = await SQBarcode.generate(lastXml, { statementId: idM ? idM[1] : "STATEMENT", creationTs, taxYear: y }, setP);
     download(new Blob([pdfBytes], { type: "application/pdf" }), fileName("pdf"));
-    setP("✓ Barcode‑PDF erzeugt.");
+    setP("✓ Barcode‑PDF erzeugt. Weiter mit Schritt 4 unten: in die Steuersoftware importieren.");
+    progress(4);
   } catch (e) { setP("⚠ " + e.message); }
   finally { btn.disabled = false; btn.textContent = orig; }
 });
