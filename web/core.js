@@ -117,11 +117,11 @@
 
   function classifyInstrument(t) {
     const isin = (t.isin || "").trim();
-    if (t.crypto || /^EX0X00/.test(isin)) return { isin: null, category: "OTHER", type: "crypto" };
+    if (/^EX0X00/.test(isin)) return { isin: null, category: "OTHER", type: "crypto" };
     if (/^(SQ|XB)/.test(isin)) return { isin: null, category: "OPTION", type: "option" };
     if (REAL_ISIN.test(isin)) {
       const n = (t.name || "").toUpperCase();
-      const fund = ["ETF", "FUND", "UCITS", "ISH", "UBSETF", "VANGUARD", "ISHARES", "SPDR"].some((k) => n.includes(k));
+      const fund = ["ETF", "FUND", "UCITS", "ISH", "UBSETF", "VANGUARD", "ISHARES"].some((k) => n.includes(k));
       return { isin, category: fund ? "FUND" : "SHARE", type: null };
     }
     return { isin: null, category: "OTHER", type: null };
@@ -153,8 +153,6 @@
 
     for (const t of txns) {
       const ty = t.type;
-      // The importer could read the booking but not place it: missing, say why.
-      if (t.note) { ignored++; warnings.push(t.note); continue; }
       // Explicit holdings (generic / manual imports): fix the opening or the
       // closing quantity instead of inferring it from the trades.
       if (ty === "Bestand 01.01." || ty === "Bestand 31.12.") {

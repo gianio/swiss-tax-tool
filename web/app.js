@@ -89,9 +89,10 @@ async function loadFile(file) {
       let k;
       try { k = await SQPdf.parseKontoauszug(buf.slice(0), pdfjsLib); }
       catch (e) {
+        if (e.wrongDocument) throw e;
         throw new Error(e.message + " – Automatisch gelesen werden PDF‑Auszüge von Swissquote, Interactive Brokers und Revolut. Für andere Banken laden Sie bitte den CSV‑Export aus dem E‑Banking hoch oder erfassen die Werte manuell.");
       }
-      txns = k.transactions; cashBalances = k.balances; account = k.account; importWarnings = k.warnings || [];
+      txns = k.transactions; cashBalances = k.balances; account = k.account; importWarnings = k.warnings;
       sourceLabel = "Swissquote‑Kontoauszug (PDF)"; bankName = "Swissquote";
       $("parseStatus").textContent = `✓ ${sourceLabel}: ${txns.length} Transaktionen, ${k.balances.length} Kontostände`;
       return goToForm();
@@ -412,7 +413,7 @@ $("genBtn").addEventListener("click", async () => {
       : '<span class="badge bad">✗ XML‑Fehler</span>')
       + (out.carriedCount ? ` <span class="badge ok"><span class="mi mi-history"></span>${out.carriedCount} aus Vorjahr weitergeführt</span>` : "");
     const warns = importWarnings.concat(res.warnings).concat(importSkipped.filter((s) => s.reason !== "ignoriert").map((s) => `Zeile ${s.line}: ${s.reason}`));
-    $("warnHost").innerHTML = (missing ? `<div class="banner err" role="alert"><span class="ico mi mi-warning"></span><div><strong>${missing} von ${total} Buchungen nicht übernommen: Diese fehlen im Auszug.</strong> ${blocked
+    $("warnHost").innerHTML = (missing ? `<div class="banner err" role="alert"><span class="ico mi mi-warning"></span><div><strong>${missing} von ${total} Buchungen wurden nicht erkannt und fehlen im Auszug.</strong> ${blocked
       ? "Das Format dieser Datei wird noch nicht unterstützt. Download und Zahlung sind deshalb gesperrt. Bitte versuchen Sie den CSV‑Export Ihrer Bank."
       : "Bitte prüfen Sie die Hinweise unten und ergänzen Sie steuerrelevante Buchungen selbst."}</div></div>` : "") + (warns.length
       ? `<details class="fold"><summary><span class="mi mi-warning"></span>${warns.length} Hinweis${warns.length > 1 ? "e" : ""} zur Datenqualität</summary><ul class="muted-note">${warns.slice(0, 40).map((w) => `<li>${esc(w)}</li>`).join("")}</ul></details>` : "");
