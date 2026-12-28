@@ -16,13 +16,13 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Taxtli">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' width='40' height='40'><rect width='40' height='40' rx='11' fill='%230b1410'/><rect x='8' y='8' width='24' height='6' rx='1' fill='%23c8f560'/><rect x='11' y='17' width='3' height='15' fill='%23c8f560'/><rect x='16' y='17' width='1.5' height='15' fill='%23c8f560'/><rect x='19' y='17' width='4' height='15' fill='%23c8f560'/><rect x='25' y='17' width='1.5' height='15' fill='%23c8f560'/><rect x='28' y='17' width='1' height='15' fill='%23c8f560'/></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' width='40' height='40'><rect width='40' height='40' rx='11' fill='%23d7261e'/><rect x='8' y='8' width='24' height='6' rx='1' fill='%23ffffff'/><rect x='11' y='17' width='3' height='15' fill='%23ffffff'/><rect x='16' y='17' width='1.5' height='15' fill='%23ffffff'/><rect x='19' y='17' width='4' height='15' fill='%23ffffff'/><rect x='25' y='17' width='1.5' height='15' fill='%23ffffff'/><rect x='28' y='17' width='1' height='15' fill='%23ffffff'/></svg>">
 </head>
 <body>
   <div class="wrap">
     <header class="app">
       <div class="logo">
-        <div class="mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40"><rect width="40" height="40" rx="11" fill="#0b1410"/><rect x="8" y="8" width="24" height="6" rx="1" fill="#c8f560"/><rect x="11" y="17" width="3" height="15" fill="#c8f560"/><rect x="16" y="17" width="1.5" height="15" fill="#c8f560"/><rect x="19" y="17" width="4" height="15" fill="#c8f560"/><rect x="25" y="17" width="1.5" height="15" fill="#c8f560"/><rect x="28" y="17" width="1" height="15" fill="#c8f560"/></svg></div>
+        <div class="mark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40"><rect width="40" height="40" rx="11" fill="#d7261e"/><rect x="8" y="8" width="24" height="6" rx="1" fill="#ffffff"/><rect x="11" y="17" width="3" height="15" fill="#ffffff"/><rect x="16" y="17" width="1.5" height="15" fill="#ffffff"/><rect x="19" y="17" width="4" height="15" fill="#ffffff"/><rect x="25" y="17" width="1.5" height="15" fill="#ffffff"/><rect x="28" y="17" width="1" height="15" fill="#ffffff"/></svg></div>
         <h1>taxtli</h1>
         <div class="sub">Steuerauszug aus dem Kontoauszug</div>
       </div>
@@ -34,14 +34,16 @@
 
     <div class="intro">
     <section class="hero" aria-labelledby="heroTitle">
+      <svg class="mountains" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="m1" d="M0 100V70L130 30l90 35L360 8l120 62 90-30 130 45 110-55 190 60v10z"/><path class="m2" d="M0 100V88l180-28 140 26 170-36 190 42 170-26 150 22v12z"/></svg>
       <div class="hero-copy">
+        <span class="hello">Grüezi!</span>
         <h2 id="heroTitle">Auszug rein.<br><em>Steuerauszug</em> raus.</h2>
         <p>Aus Ihrem Kontoauszug wird der Steuerauszug mit Barcode für Ihre Steuererklärung. In ca. 3 Minuten.</p>
         <button class="btn hero-cta" id="startBtn" type="button">Auszug hochladen<span class="mi mi-arrow"></span></button>
         <ul class="facts">
-          <li><strong>3 Min.</strong><span>Dauer</span></li>
-          <li><strong>0</strong><span>Uploads</span></li>
-          <li><strong>0</strong><span>Registrierung</span></li>
+          <li><span class="mi mi-check-circle"></span>Ca. 3 Minuten</li>
+          <li><span class="mi mi-check-circle"></span>Kein Upload</li>
+          <li><span class="mi mi-check-circle"></span>Ohne Registrierung</li>
         </ul>
         <p class="price-line">Vorschau gratis. <span id="howPrice"></span></p>
       </div>
@@ -65,7 +67,7 @@
     </div>
 
     <section class="guide" aria-labelledby="guideTitle">
-      <h2 id="guideTitle">Vier Schritte. Das war’s.</h2>
+      <h2 id="guideTitle">So einfach geht’s</h2>
       <ol class="guide-steps">
         <li>
           <div class="g-head"><span class="n">1</span><span class="g-t">Auszug hochladen</span><span class="g-time">ca. 10 Sek.</span></div>

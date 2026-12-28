@@ -6,7 +6,7 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1410",
+  "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "categories": ["finance", "productivity", "utilities"],
   "icons": [
