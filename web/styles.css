@@ -484,3 +484,59 @@ body.working .intro { display: none; }
   .progress .stepper li.active { overflow: visible; }
   .progress .stepper li:last-child.active { direction: rtl; }
 }
+
+/* ---- first view: everything at a glance; phone and desktop differ ---- */
+.narrow { display: none; }
+.hero .need { display: flex; flex-wrap: wrap; gap: 6px 20px; list-style: none; background: none; padding: 0; margin: 16px 0 0; font-size: 14px; }
+.hero .need li { display: flex; gap: 8px; align-items: center; }
+.hero .btn.hero-cta { margin-top: 16px; }
+
+@media (min-width: 761px) {
+  header.app { padding: 10px 0; margin-bottom: 4px; }
+  .hero { padding: 26px 40px 52px; margin-bottom: 14px; }
+  .hello { margin-bottom: 8px; }
+  .hero h2 { font-size: 40px; margin-bottom: 8px; }
+  .hero p { max-width: 520px; }
+  .facts { margin-top: 14px; }
+  .hero .price-line { margin-top: 6px; }
+  .hero-art { padding: 14px 0; }
+  .guide > h2 { font-size: 22px; line-height: 28px; margin-bottom: 10px; }
+  .guide-steps { gap: 12px; }
+  .guide-steps li { padding: 12px 14px; }
+  .g-head .n { width: 30px; height: 30px; font-size: 15px; }
+  .g-t { font-size: 16px; line-height: 20px; }
+  .guide-steps dl { font-size: 13px; line-height: 18px; gap: 4px 8px; margin-top: 8px; }
+}
+
+@media (max-width: 760px) {
+  .narrow { display: inline; }
+  .wide, .hello, .hero-art, .facts, .mountains, .guide > h2 { display: none; }
+  header.app { padding: 8px 0; margin-bottom: 4px; }
+  .progress { top: 54px; }
+  .hero { padding: 18px 18px 14px; margin-bottom: 10px; }
+  .hero h2 { font-size: 29px; line-height: 33px; margin-bottom: 6px; }
+  .hero p { font-size: 14px; line-height: 20px; }
+  .hero .need { flex-direction: column; margin-top: 10px; font-size: 13px; }
+  .hero .btn.hero-cta { margin-top: 12px; min-height: 50px; }
+  .hero .price-line { margin-top: 8px; text-align: center; }
+  .guide { margin-bottom: 18px; }
+  /* one compact row per step: number, title, time, what you do */
+  .guide-steps { gap: 6px; }
+  .guide-steps li { display: grid; grid-template-columns: auto 1fr auto; column-gap: 10px; align-items: center; padding: 8px 12px; border-radius: 14px; }
+  .g-head { display: contents; }
+  .g-head .n { grid-row: 1 / span 2; grid-column: 1; width: 28px; height: 28px; font-size: 14px; }
+  .g-t { grid-row: 1; grid-column: 2; order: 0; font-size: 15px; line-height: 19px; }
+  .g-time { grid-row: 1; grid-column: 3; margin: 0; }
+  .guide-steps dl { grid-row: 2; grid-column: 2 / span 2; display: block; margin: 0; font-size: 12.5px; line-height: 17px; color: var(--md-on-surface-variant); }
+  .guide-steps dt, .guide-steps dd { display: inline; font-weight: 400; }
+  .guide-steps dt:nth-of-type(2), .guide-steps dd:nth-of-type(2) { display: none; }
+  .own-check { margin-top: 14px; font-size: 12px; line-height: 17px; }
+}
+@media (max-width: 760px) { .guide-steps dt { margin-right: .3em; } }
+@media (min-width: 761px) {
+  .hero { padding-top: 18px; padding-bottom: 42px; }
+  .hero .facts { display: inline-flex; margin: 12px 20px 0 0; vertical-align: middle; }
+  .hero .price-line { display: inline-block; margin: 12px 0 0; vertical-align: middle; }
+  .hero-art { padding: 24px 0 14px; }
+  .file-tag { top: 0; }
+}
