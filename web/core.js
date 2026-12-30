@@ -132,6 +132,7 @@
     const instruments = new Map();
     const cashInterest = [];
     const warnings = [];
+    let ignored = 0; // bookings of an unknown type: missing from the statement
 
     function getInst(t) {
       const ci = classifyInstrument(t);
@@ -187,6 +188,7 @@
           inst.income.push({ date: t.date, type: ty, gross: grossFrom(t) || 0, tax: t.costs || 0, net: t.net, currency: t.currency, row: t.row });
         continue;
       }
+      ignored++;
       warnings.push(`Unbekannter Typ '${ty}' (Zeile ${t.row}) ignoriert.`);
     }
 
@@ -213,7 +215,7 @@
       }
       inst.closingQty = Math.round((inst.openingQty + running) * 1e8) / 1e8;
     }
-    return { instruments: Array.from(instruments.values()), cashInterest, warnings };
+    return { instruments: Array.from(instruments.values()), cashInterest, warnings, ignored };
   }
 
   // ---- valor from Swiss ISIN ---------------------------------------------

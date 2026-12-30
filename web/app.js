@@ -33,20 +33,36 @@ SQConsent.show();
 $("howPrice").textContent = SQPay.isLocked() ? `CHF ${SQPay.priceChf} pro Steuerauszug.` : "Zurzeit kostenlos.";
 $("showConsent").addEventListener("click", () => SQConsent.show(true));
 
-function setStep(n) {
+// Card stages: 1 file, 2 column check, 3 details, 4 result. The progress bar
+// shows the user's four steps; the column check still belongs to step 1.
+const LEFT = { 1: "noch ca. 3 Min.", 2: "noch ca. 2–3 Min.", 3: "noch ca. 2 Min.", 4: "fast fertig" };
+function progress(step) {
   document.querySelectorAll("#stepper li").forEach((li) => {
     const s = +li.dataset.step;
-    li.classList.toggle("active", s === n);
-    li.classList.toggle("done", s < n);
+    li.classList.toggle("active", s === step);
+    li.classList.toggle("done", s < step);
   });
+  $("progressText").textContent = `Schritt ${step} von 4 · ${LEFT[step]}`;
+}
+function setStep(n) {
+  progress({ 1: 1, 2: 1, 3: 2, 4: 3 }[n]);
+  // Once started, only the current task stays on screen.
+  document.body.classList.toggle("working", n > 1);
+  $("srcCard").classList.toggle("collapsed", n > 2);
+  if (n > 2) $("srcSummary").textContent = $("parseStatus").textContent.replace(/^✓\s*/, "") || "Werte manuell erfasst.";
 }
 function showErr(id, msg) { const el = $(id); el.textContent = msg; el.hidden = !msg; }
 function resetAfterSource() {
+  setStep(1);
   ["mapCard", "manualCard", "formCard", "resultCard"].forEach((id) => ($(id).hidden = true));
   $("dashboardHost").innerHTML = "";
   lastXml = null; cashBalances = []; account = {}; importSkipped = []; importWarnings = []; txns = null; reparse = null; bankName = "";
   if (!$("f_institution").dataset.touched) $("f_institution").value = "Musterbank AG";
 }
+
+// ---- intro & progress -------------------------------------------------------
+$("startBtn").addEventListener("click", () => $("fileInput").click());
+$("changeFile").addEventListener("click", () => $("fileInput").click());
 
 // ---- step 1: file ------------------------------------------------------------
 const dz = $("dropzone"), fi = $("fileInput");
@@ -89,9 +105,10 @@ async function loadFile(file) {
       let k;
       try { k = await SQPdf.parseKontoauszug(buf.slice(0), pdfjsLib); }
       catch (e) {
+        if (e.wrongDocument) throw e;
         throw new Error(e.message + " – Automatisch gelesen werden PDF‑Auszüge von Swissquote, Interactive Brokers und Revolut. Für andere Banken laden Sie bitte den CSV‑Export aus dem E‑Banking hoch oder erfassen die Werte manuell.");
       }
-      txns = k.transactions; cashBalances = k.balances; account = k.account;
+      txns = k.transactions; cashBalances = k.balances; account = k.account; importWarnings = k.warnings;
       sourceLabel = "Swissquote‑Kontoauszug (PDF)"; bankName = "Swissquote";
       $("parseStatus").textContent = `✓ ${sourceLabel}: ${txns.length} Transaktionen, ${k.balances.length} Kontostände`;
       return goToForm();
@@ -398,17 +415,26 @@ $("genBtn").addEventListener("click", async () => {
     // One purchase = this account and tax year (never sent anywhere).
     await SQPay.setContext([cfg.taxYear, sourceLabel.replace(/\s*\((PDF|CSV)\)$/, ""), account.customerNumber || cfg.clientNumber].join("|"));
     const res = SQCore.classify(txns || [], "CH");
+    // Bookings that were not recognised are missing from the statement. A few
+    // are flagged; above 10 % the format is not understood, so nothing is sold.
+    const missing = res.ignored + importSkipped.filter((s) => s.reason !== "ignoriert").length;
+    const total = (txns || []).length + importSkipped.filter((s) => s.reason !== "ignoriert").length;
+    const blocked = missing > 0 && missing > total * 0.1;
     const out = SQCore.buildXml(res, cfg);
     const sum = SQCore.summarize(res, cfg, cashBalances);
-    lastXml = out.xml; lastCfg = cfg;
+    lastXml = blocked ? null : out.xml; lastCfg = cfg;
     const wf = !new DOMParser().parseFromString(out.xml, "application/xml").querySelector("parsererror");
-    $("badge").innerHTML = (wf
+    $("badge").innerHTML = blocked ? '<span class="badge bad">✗ Auszug unvollständig</span>' : (wf
       ? `<span class="badge ok"><span class="mi mi-check-circle"></span>eCH‑0196 v2.2 · Kanton ${esc(cfg.canton)} · ${esc(cfg.taxYear)}</span>`
       : '<span class="badge bad">✗ XML‑Fehler</span>')
       + (out.carriedCount ? ` <span class="badge ok"><span class="mi mi-history"></span>${out.carriedCount} aus Vorjahr weitergeführt</span>` : "");
     const warns = importWarnings.concat(res.warnings).concat(importSkipped.filter((s) => s.reason !== "ignoriert").map((s) => `Zeile ${s.line}: ${s.reason}`));
-    $("warnHost").innerHTML = warns.length
-      ? `<details class="fold"><summary><span class="mi mi-warning"></span>${warns.length} Hinweis${warns.length > 1 ? "e" : ""} zur Datenqualität</summary><ul class="muted-note">${warns.slice(0, 40).map((w) => `<li>${esc(w)}</li>`).join("")}</ul></details>` : "";
+    $("warnHost").innerHTML = (missing ? `<div class="banner err" role="alert"><span class="ico mi mi-warning"></span><div><strong>${missing} von ${total} Buchungen wurden nicht erkannt und fehlen im Auszug.</strong> ${blocked
+      ? "Das Format dieser Datei wird noch nicht unterstützt. Download und Zahlung sind deshalb gesperrt. Bitte versuchen Sie den CSV‑Export Ihrer Bank."
+      : "Bitte prüfen Sie die Hinweise unten und ergänzen Sie steuerrelevante Buchungen selbst."}</div></div>` : "") + (warns.length
+      ? `<details class="fold"><summary><span class="mi mi-warning"></span>${warns.length} Hinweis${warns.length > 1 ? "e" : ""} zur Datenqualität</summary><ul class="muted-note">${warns.slice(0, 40).map((w) => `<li>${esc(w)}</li>`).join("")}</ul></details>` : "");
+    $("resultCard").classList.toggle("incomplete", blocked);
+    $("dashboardHost").classList.toggle("incomplete", blocked);
     $("priceNote").textContent = SQPay.isLocked()
       ? `Download einmalig CHF ${SQPay.priceChf} · TWINT oder Kreditkarte`
       : (SQPay.isSoft() ? `Testphase: Download kostenlos (später CHF ${SQPay.priceChf} pro Steuerauszug).` : "✓ Download freigeschaltet");
@@ -448,6 +474,7 @@ async function unlockOrAbort(kind) {
 $("dlBtn").addEventListener("click", async () => {
   if (!lastXml || !(await unlockOrAbort("xml"))) return;
   download(new Blob([lastXml], { type: "application/xml" }), fileName("xml"));
+  progress(4);
 });
 $("dlPdfBtn").addEventListener("click", async () => {
   if (!lastXml || !(await unlockOrAbort("pdf"))) return;
@@ -460,7 +487,8 @@ $("dlPdfBtn").addEventListener("click", async () => {
     const creationTs = Date.UTC(y, 11, 31, 12, 0, 0) / 1000;
     const pdfBytes = await SQBarcode.generate(lastXml, { statementId: idM ? idM[1] : "STATEMENT", creationTs, taxYear: y }, setP);
     download(new Blob([pdfBytes], { type: "application/pdf" }), fileName("pdf"));
-    setP("✓ Barcode‑PDF erzeugt.");
+    setP("✓ Barcode‑PDF erzeugt. Weiter mit Schritt 4 unten: in die Steuersoftware importieren.");
+    progress(4);
   } catch (e) { setP("⚠ " + e.message); }
   finally { btn.disabled = false; btn.textContent = orig; }
 });

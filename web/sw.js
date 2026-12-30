@@ -13,6 +13,7 @@ const CACHE = "est-" + VERSION;
 const SHELL = [
   "./", "index.html", "styles.css", "config.js", "app.js", "core.js", "importers.js", "ibkr.js", "revolut.js", "fx-rates.js",
   "consent.js", "paywall.js", "pdfparse.js", "carryforward.js", "barcode.js",
+  "vendor/fonts/figtree.woff2",
   "vendor/pdf.min.js", "vendor/pdf.worker.min.js", "vendor/pdf-lib.min.js",
   "agb.html", "datenschutz.html", "haftungsausschluss.html", "impressum.html", "lizenzen.html",
   "paid.html", "paid.js", "manifest.webmanifest", "favicon.ico",

@@ -190,6 +190,14 @@
     if (fullText.trim().length < 200)
       throw new Error("Dieses PDF enthält keine Textebene (evtl. gescannt/fotografiert). "
         + "Bitte das digitale Original‑Kontoauszug‑PDF aus Swissquote verwenden.");
+    // Other Swissquote documents (their footer may mention "Kontoauszug" too).
+    if (/Swissquote/.test(fullText) && !SECTION_RE.test(fullText.replace(/\s+/g, " "))) {
+      const what = (fullText.match(/Transaktionsaufstellung|Vermögensaufstellung|Depotauszug|Steuerauszug|Steuerverzeichnis/) || [])[0];
+      const err = new Error(`Falsches Dokument${what ? ` («${what}»)` : ""}: Dies ist nicht der Kontoauszug per Jahresende. `
+        + "Bitte laden Sie bei Swissquote den «Kontoauszug» für das ganze Steuerjahr (01.01. bis 31.12.) als PDF herunter und wählen Sie diese Datei.");
+      err.wrongDocument = true;
+      throw err;
+    }
     if (!/Kontoauszug/.test(fullText) || !/Swissquote/.test(fullText))
       throw new Error("Das sieht nicht nach einem Swissquote-Kontoauszug-PDF aus.");
 
@@ -224,7 +232,11 @@
     raw.reverse();
     raw.forEach((t, i) => (t.row = i + 1));
     if (!raw.length) throw new Error("Keine Transaktionen im PDF gefunden.");
-    return { transactions: raw, balances, account, hasTextLayer: fullText.trim().length > 200 };
+    const warnings = [];
+    const p = fullText.replace(/\s+/g, " ").match(/vom (\d{2}\.\d{2}\.)(\d{4}) bis (?:zum )?(\d{2}\.\d{2}\.)(\d{4})/);
+    if (p && (p[1] !== "01.01." || p[3] !== "31.12." || p[2] !== p[4]))
+      warnings.push(`Der Kontoauszug umfasst nur ${p[1]}${p[2]} bis ${p[3]}${p[4]}. Für die Steuererklärung braucht es das ganze Jahr (01.01. bis 31.12.).`);
+    return { transactions: raw, balances, account, warnings, hasTextLayer: fullText.trim().length > 200 };
   }
 
   return { parseKontoauszug, columnOf };
