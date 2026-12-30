@@ -38,7 +38,11 @@
       <div class="hero-copy">
         <span class="hello">Grüezi!</span>
         <h2 id="heroTitle">Auszug rein.<br><em>Steuerauszug</em> raus.</h2>
-        <p>Aus Ihrem Kontoauszug wird der Steuerauszug mit Barcode für Ihre Steuererklärung. In ca. 3 Minuten.</p>
+        <p>Der Steuerauszug mit Barcode für Ihre Steuererklärung<span class="wide">, direkt aus Ihrem Kontoauszug. In ca. 3 Minuten</span>.</p>
+        <ul class="need">
+          <li><span class="mi mi-receipt"></span><span><strong>Kontoauszug 01.01.–31.12.</strong> (PDF oder CSV)</span></li>
+          <li><span class="mi mi-edit"></span><span><strong>Name und Wohnkanton</strong></span></li>
+        </ul>
         <button class="btn hero-cta" id="startBtn" type="button">Auszug hochladen<span class="mi mi-arrow"></span></button>
         <ul class="facts">
           <li><span class="mi mi-check-circle"></span>Ca. 3 Minuten</li>
@@ -57,14 +61,6 @@
         <div class="done-tag"><span class="mi mi-check-circle"></span>bereit zum Import</div>
       </div>
     </section>
-
-    <div class="need">
-      <div class="need-t">Das brauchen Sie</div>
-      <ul>
-        <li><span class="mi mi-receipt"></span><span><strong>Kontoauszug für das ganze Jahr</strong> (01.01. bis 31.12.) als PDF oder CSV</span></li>
-        <li><span class="mi mi-edit"></span><span>Ihren <strong>Namen und Wohnkanton</strong></span></li>
-      </ul>
-    </div>
 
     <section class="guide" aria-labelledby="guideTitle">
       <h2 id="guideTitle">So einfach geht’s</h2>
@@ -111,7 +107,7 @@
       <p class="todo">Wählen Sie den <strong>Kontoauszug für das ganze Steuerjahr</strong> aus. Den Rest erkennt Taxtli selbst.</p>
       <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Datei auswählen">
         <div class="dz-ico"><span class="mi mi-upload"></span></div>
-        <div class="big">Datei hierher ziehen oder klicken</div>
+        <div class="big"><span class="wide">Datei hierher ziehen oder klicken</span><span class="narrow">Datei auswählen</span></div>
         <div class="small"><code>PDF</code> oder <code>CSV</code> · wird nur auf Ihrem Gerät gelesen</div>
         <div class="file" id="fileName" hidden></div>
       </div>
