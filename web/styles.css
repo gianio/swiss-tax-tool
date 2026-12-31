@@ -540,3 +540,12 @@ body.working .intro { display: none; }
   .hero-art { padding: 24px 0 14px; }
   .file-tag { top: 0; }
 }
+
+/* ---- mascot: the marmot ---- */
+.mascot { pointer-events: none; height: auto; }
+.hero-mascot { position: absolute; z-index: 2; width: 150px; right: 252px; bottom: 6px; }
+.done-mascot { float: right; width: 84px; margin: -4px 0 8px 12px; }
+.error:not([hidden]), .banner.err { min-height: 92px; padding-right: 92px; background-image: url(mascot/hoppla.svg); background-repeat: no-repeat; background-position: right 10px center; background-size: 72px auto; }
+@media (min-width: 761px) and (max-width: 980px) { .hero-mascot { width: 110px; right: 214px; } }
+@media (max-width: 760px) { .hero-mascot { width: 70px; right: 8px; top: 8px; bottom: auto; } }
+@media (max-width: 379px) { .hero-mascot { width: 56px; right: 4px; top: 4px; } }
