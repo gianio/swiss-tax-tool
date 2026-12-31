@@ -11,7 +11,7 @@
 const VERSION = "__BUILD__";
 const CACHE = "est-" + VERSION;
 const SHELL = [
-  "./", "index.html", "styles.css", "config.js", "app.js", "core.js", "importers.js", "ibkr.js", "revolut.js", "fx-rates.js",
+  "./", "index.html", "styles.css", "config.js", "https.js", "app.js", "core.js", "importers.js", "ibkr.js", "revolut.js", "fx-rates.js",
   "consent.js", "paywall.js", "pdfparse.js", "carryforward.js", "barcode.js",
   "vendor/fonts/figtree.woff2", "mascot/hallo.svg", "mascot/fertig.svg", "mascot/hoppla.svg",
   "vendor/pdf.min.js", "vendor/pdf.worker.min.js", "vendor/pdf-lib.min.js",
