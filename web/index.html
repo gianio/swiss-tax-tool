@@ -7,7 +7,7 @@
        own origin. No uploads to third parties are technically possible.
        With the paywall active, the deploy adds the payment endpoint to connect-src
        (scripts/configure_site.py); it receives a random reference, no tax data. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src https://www.taxtli.ch https://taxtli.ch 'self' data: blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'self'">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#ffffff">
   <title>Taxtli – Steuerauszug aus dem Kontoauszug (eCH‑0196)</title>
@@ -17,6 +17,7 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-title" content="Taxtli">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' width='40' height='40'><rect width='40' height='40' rx='11' fill='%23d7261e'/><rect x='8' y='8' width='24' height='6' rx='1' fill='%23ffffff'/><rect x='11' y='17' width='3' height='15' fill='%23ffffff'/><rect x='16' y='17' width='1.5' height='15' fill='%23ffffff'/><rect x='19' y='17' width='4' height='15' fill='%23ffffff'/><rect x='25' y='17' width='1.5' height='15' fill='%23ffffff'/><rect x='28' y='17' width='1' height='15' fill='%23ffffff'/></svg>">
+  <script src="https.js"></script>
 </head>
 <body>
   <div class="wrap">
